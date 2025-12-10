@@ -1,22 +1,42 @@
 /// <reference types="cypress" />
 
-context('Exercicio - Testes End-to-end - Fluxo de pedido', () => {
-  /*  Como cliente 
-      Quero acessar a Loja EBAC 
-      Para fazer um pedido de 4 produtos 
-      Fazendo a escolha dos produtos
-      Adicionando ao carrinho
-      Preenchendo todas opções no checkout
-      E validando minha compra ao final */
+import LoginPage from '../../support/pages/LoginPage'
+import ProdutoPage from '../../support/pages/ProdutoPage'
+import CheckoutPage from '../../support/pages/CheckoutPage'
+import { faker } from '@sinonjs/fake-timers'
 
-  beforeEach(() => {
-      cy.visit('/')
-  });
+describe('Fluxo E2E - EBAC Shop', () => {
 
-  it('Deve fazer um pedido na loja Ebac Shop de ponta a ponta', () => {
-      //TODO: Coloque todo o fluxo de teste aqui, considerando as boas práticas e otimizações
-      
-  });
+  let dados
 
+  before(() => {
+    cy.fixture('usuario').then((u) => {
+      dados = u
+    })
+  })
 
+  it('Deve realizar uma compra completa com sucesso', () => {
+
+    // LOGIN
+    LoginPage.acessar()
+    LoginPage.fazerLogin(dados.email, dados.senha)
+
+    // ACESSAR PRODUTO
+    ProdutoPage.acessarProduto()
+    ProdutoPage.selecionarTamanho('M')
+    ProdutoPage.selecionarCor('Azul')
+    ProdutoPage.selecionarQuantidade(2)
+    ProdutoPage.adicionarCarrinho()
+    ProdutoPage.irParaCarrinho()
+
+    // CHECKOUT
+    CheckoutPage.irParaFinalizar()
+
+    dados.nome = faker.person.firstName()
+
+    CheckoutPage.finalizarCompra(dados)
+
+    // VALIDA MENSAGEM
+    CheckoutPage.validarMensagem()
+  })
 })

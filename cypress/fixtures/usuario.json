@@ -1,0 +1,10 @@
+{
+    "email": "derick@test.com" ,
+    "senha": "123456" ,
+    "nome": "Derick" ,
+    "sobrenome": "Barros" ,
+    "endereco": "Rua das Flores" ,
+    "cidade": " São Paulo" ,
+    "cep": "04567-000" ,
+    "telefone": "11988887777"
+}
