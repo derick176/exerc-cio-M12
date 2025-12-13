@@ -1,8 +1,8 @@
 /// <reference types="cypress" />
 
-import LoginPage from '../../support/pages/LoginPage'
-import ProdutoPage from '../../support/pages/ProdutoPage'
-import CheckoutPage from '../../support/pages/CheckoutPage'
+import LoginPage from '../support/pages/LoginPage'
+import ProdutoPage from '../support/pages/ProdutoPage'
+import CheckoutPage from '../support/pages/CheckoutPage'
 import { faker } from '@sinonjs/fake-timers'
 
 describe('Fluxo E2E - EBAC Shop', () => {
@@ -23,9 +23,9 @@ describe('Fluxo E2E - EBAC Shop', () => {
 
     // ACESSAR PRODUTO
     ProdutoPage.acessarProduto()
-    ProdutoPage.selecionarTamanho('M')
-    ProdutoPage.selecionarCor('Azul')
-    ProdutoPage.selecionarQuantidade(2)
+    ProdutoPage.selecionarTamanho('')
+    ProdutoPage.selecionarCor('')
+    ProdutoPage.selecionarQuantidade()
     ProdutoPage.adicionarCarrinho()
     ProdutoPage.irParaCarrinho()
 

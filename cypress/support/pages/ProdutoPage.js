@@ -1,6 +1,6 @@
 class ProdutoPage {
   acessarProduto() {
-    cy.visit('/produto/camiseta-masculina')
+    cy.visit('/produto')
   }
 
   selecionarTamanho(tamanho) {
