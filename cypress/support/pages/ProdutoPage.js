@@ -1,26 +1,21 @@
 class ProdutoPage {
+
   acessarProduto() {
-    cy.visit('/produto')
+    cy.visit('/produto/Eos-V-Neck-Hoodie/')
   }
 
-  selecionarTamanho(tamanho) {
-    cy.get('.button-variable-item-' + tamanho).click()
+  configurarProduto() {
+    cy.get('.button-variable-item-M').click()
+    cy.get('.button-variable-item-Green').click()
+    cy.get('.input-text.qty').clear().type('1')
   }
 
-  selecionarCor(cor) {
-    cy.get('.button-variable-item-' + cor).click()
-  }
-
-  selecionarQuantidade(qtd) {
-    cy.get('.input-text.qty').clear().type(qtd)
-  }
-
-  adicionarCarrinho() {
+  adicionarAoCarrinho() {
     cy.get('.single_add_to_cart_button').click()
   }
 
   irParaCarrinho() {
-    cy.get('.woocommerce-message > .button').click()
+    cy.get('.woocommerce-message a').click()
   }
 }
 

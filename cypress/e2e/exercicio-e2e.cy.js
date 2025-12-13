@@ -3,40 +3,29 @@
 import LoginPage from '../support/pages/LoginPage'
 import ProdutoPage from '../support/pages/ProdutoPage'
 import CheckoutPage from '../support/pages/CheckoutPage'
-import { faker } from '@sinonjs/fake-timers'
 
-describe('Fluxo E2E - EBAC Shop', () => {
+describe('Fluxo E2E EBAC - Compra completa', () => {
 
-  let dados
-
-  before(() => {
-    cy.fixture('usuario').then((u) => {
-      dados = u
-    })
-  })
-
-  it('Deve realizar uma compra completa com sucesso', () => {
+  it('Deve realizar login, adicionar produto ao carrinho e finalizar compra', () => {
 
     // LOGIN
-    LoginPage.acessar()
-    LoginPage.fazerLogin(dados.email, dados.senha)
+    LoginPage.visitarPagina()
+    LoginPage.preencherLogin('derick.texte@gmail.com', 'senha12345@')
+    LoginPage.submeterLogin()
 
-    // ACESSAR PRODUTO
+    // PRODUTO
     ProdutoPage.acessarProduto()
-    ProdutoPage.selecionarTamanho('')
-    ProdutoPage.selecionarCor('')
-    ProdutoPage.selecionarQuantidade()
-    ProdutoPage.adicionarCarrinho()
+    ProdutoPage.configurarProduto()
+    ProdutoPage.adicionarAoCarrinho()
     ProdutoPage.irParaCarrinho()
 
     // CHECKOUT
-    CheckoutPage.irParaFinalizar()
+    cy.visit('/checkout/')
+    CheckoutPage.preencherCheckout()
+    CheckoutPage.finalizarCompra()
 
-    dados.nome = faker.person.firstName()
+    // VALIDAÇÃO FINAL
+    cy.contains('Pedido recebido').should('be.visible')
 
-    CheckoutPage.finalizarCompra(dados)
-
-    // VALIDA MENSAGEM
-    CheckoutPage.validarMensagem()
   })
 })

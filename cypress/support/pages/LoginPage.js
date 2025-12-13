@@ -1,10 +1,16 @@
 class LoginPage {
-  acessar() {
-    cy.visit('/minha-conta')
+
+  visitarPagina() {
+    cy.visit('/minha-conta/')
   }
 
-  fazerLogin(email, senha) {
-    cy.login(email, senha)
+  preencherLogin(usuario, senha) {
+    cy.get('#username').clear().type(usuario)
+    cy.get('#password').clear().type(senha)
+  }
+
+  submeterLogin() {
+    cy.get('.woocommerce-form > .button').click
   }
 }
 
